@@ -75,6 +75,14 @@ def parse_arguments(arguments):
         help="download a specific variant (default: all variants)",
     )
     parser.add_argument(
+        "--tag",
+        action="append",
+        metavar="TAG",
+        dest="tags",
+        default=[],
+        help="filter components by tags",
+    )
+    parser.add_argument(
         "--debug", help="download debug RPMs", dest="with_debug", action="store_true"
     )
     parser.add_argument(
