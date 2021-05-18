@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfff4364_ff390a6f",
+        "filename": "dci_downloader/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2021-05-18T10:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69455b71_bb44675c",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 6
+      },
+      "revId": "699df748c25b6f2c0b8bc1067803002b9ae97243",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e7a9f79_90412321",
         "filename": "dci_downloader/api.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "699df748c25b6f2c0b8bc1067803002b9ae97243",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646449dd_2f3132b9",
+        "filename": "dci_downloader/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2021-05-18T10:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7a9f79_90412321",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 6
+      },
+      "revId": "699df748c25b6f2c0b8bc1067803002b9ae97243",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": false
     }
   ]
 }
