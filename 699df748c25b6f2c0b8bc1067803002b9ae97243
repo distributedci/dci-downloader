@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69455b71_bb44675c",
+        "filename": "dci_downloader/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 405
+      },
+      "writtenOn": "2021-05-18T10:57:49Z",
+      "side": 1,
+      "message": "@retry()\n\nretry decorator can take some arguments",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 6
+      },
+      "revId": "699df748c25b6f2c0b8bc1067803002b9ae97243",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e7a9f79_90412321",
+        "filename": "dci_downloader/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 405
+      },
+      "writtenOn": "2021-05-18T10:57:49Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 6
+      },
+      "revId": "699df748c25b6f2c0b8bc1067803002b9ae97243",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
+    }
+  ]
+}
