@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c868ee37_9c3ca6b5",
+        "filename": "dci_downloader/cli.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 586
+      },
+      "writtenOn": "2021-08-25T14:58:57Z",
+      "side": 1,
+      "message": "Update logic for download folder priority (CLI, settings, env).  Currently if a download folder is not supplied on the CLI, downloader will abort.",
+      "revId": "c97e3e4010756237e97080e95d649b765286223e",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76213243_a6d73714",
         "filename": "dci_downloader/settings.py",
         "patchSetId": 7
