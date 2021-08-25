@@ -51,6 +51,24 @@
       "revId": "c97e3e4010756237e97080e95d649b765286223e",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b185e69_583f6ff1",
+        "filename": "dci_downloader/settings.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 586
+      },
+      "writtenOn": "2021-08-25T15:05:50Z",
+      "side": 1,
+      "message": "Sure, sounds good to me",
+      "parentUuid": "64d7b079_71b92a64",
+      "revId": "c97e3e4010756237e97080e95d649b765286223e",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
     }
   ]
 }
