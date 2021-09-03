@@ -9,9 +9,9 @@ from dci_downloader.cli import parse_arguments
 from dci_downloader.containers import has_command
 
 
-def _read_settings_files(settings_file_paths=[]):
+def _read_settings_files(settings_files_paths=[]):
     settings = {}
-    for settings_file_path in settings_file_paths:
+    for settings_file_path in settings_files_paths:
         with open(settings_file_path, "r") as stream:
             try:
                 settings.update(yaml.safe_load(stream))
@@ -19,20 +19,6 @@ def _read_settings_files(settings_file_paths=[]):
                 print("Can't read %s file" % settings_file_path)
                 traceback.print_exc()
     return settings
-
-
-def _get_download_folder(cli_settings, env_variables):
-    dci_local_repo = env_variables.get("DCI_LOCAL_REPO")
-    if dci_local_repo:
-        return dci_local_repo
-    download_folder = cli_settings["download_folder"]
-    if download_folder:
-        return download_folder
-    return None
-
-
-def _get_registry(cli_settings, env_variables):
-    return env_variables.get("DCI_REGISTRY", cli_settings.get("registry"))
 
 
 def _clean_topic(topic):
@@ -58,12 +44,13 @@ def _clean_topic(topic):
         "registry": topic["registry"],
         "component_id": component_id,
         "with_debug": topic.get("with_debug", False),
-        "filters": filters
+        "filters": filters,
     }
 
 
 def _clean_settings(settings):
     new_settings = settings.copy()
+    new_settings["version"] = int(settings.get("version", "1"))
     new_topics = []
     for topic in settings["topics"]:
         topic["download_folder"] = settings["download_folder"]
@@ -79,7 +66,7 @@ def _keep_backward_compatibility(settings):
     if "local_repo" in settings:
         settings["download_folder"] = settings["local_repo"]
     if "topic" in settings:
-        settings["topics"] = [settings]
+        settings["topics"] = [settings.copy()]
     if "jobs" in settings:
         settings["topics"] = settings["jobs"]
     if "download_key_file" in settings:
@@ -102,26 +89,61 @@ def _get_dci_downloader_home_folder(env_variables):
     return os.path.join(data_home_path, "dci-downloader")
 
 
+def _remove_none_values(d):
+    return {k: v for k, v in d.items() if v is not None}
+
+
 def get_settings(sys_args, env_variables={}):
-    cli_arguments = parse_arguments(sys_args)
     dci_home_path = _get_dci_downloader_home_folder(env_variables)
     key = env_variables.get("DCI_KEY_FILE", os.path.join(dci_home_path, "dci.key"))
     crt = env_variables.get("DCI_CERT_FILE", os.path.join(dci_home_path, "dci.crt"))
-    settings = {
+
+    settings_from_env_variables = {
         "remoteci_id": _get_remoteci_id(env_variables),
         "env_variables": env_variables,
-        "topics": [cli_arguments],
-        "download_folder": _get_download_folder(cli_arguments, env_variables),
+        "download_folder": env_variables.get("DCI_LOCAL_REPO"),
         "dci_key_file": key,
         "dci_cert_file": crt,
-        "registry": _get_registry(cli_arguments, env_variables),
+        "registry": env_variables.get("DCI_REGISTRY"),
     }
-    settings_file_paths = cli_arguments["settings_file_paths"]
-    if settings_file_paths:
-        settings_from_files = _read_settings_files(settings_file_paths)
-        settings.update(_keep_backward_compatibility(settings_from_files))
-    settings["version"] = int(settings.get("version", "1"))
-    return _clean_settings(settings)
+
+    cli_arguments = parse_arguments(sys_args)
+
+    settings_from_files = {}
+    settings_from_cli = {}
+
+    settings_files_paths = cli_arguments["settings_files_paths"]
+    if settings_files_paths:
+        settings_from_files = _read_settings_files(settings_files_paths)
+        settings_from_files = _keep_backward_compatibility(settings_from_files)
+    else:
+        settings_from_cli = {
+            "with_debug": cli_arguments["with_debug"],
+            "settings_files_paths": settings_files_paths,
+            "download_folder": cli_arguments["download_folder"],
+            "registry": cli_arguments["registry"],
+            "topics": [
+                {
+                    "download_everything": cli_arguments["download_everything"],
+                    "variants": cli_arguments["variants"],
+                    "with_debug": cli_arguments["with_debug"],
+                    "name": cli_arguments["name"],
+                    "with_iso": cli_arguments["with_iso"],
+                    "archs": cli_arguments["archs"],
+                    "filters": cli_arguments["filters"],
+                    "component_id": cli_arguments["component_id"],
+                }
+            ],
+        }
+
+    settings = {}
+    settings.update(settings_from_env_variables)
+    settings.update(_remove_none_values(settings_from_cli))
+    settings.update(_remove_none_values(settings_from_files))
+
+    settings = _clean_settings(settings)
+
+    return settings
 
 
 def _variants_are_invalid(topic):
