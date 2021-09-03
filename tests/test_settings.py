@@ -20,9 +20,9 @@ def test_read_settings_file_v1a():
 
 def test_override_settings_file_v1a():
     test_dir = os.path.dirname(os.path.abspath(__file__))
-    settings_file_paths = [os.path.join(test_dir, "data", "settings_v1a.yml")]
-    settings_file_paths.append(os.path.join(test_dir, "data", "override_v1a.yml"))
-    settings = _read_settings_files(settings_file_paths)
+    settings_files_paths = [os.path.join(test_dir, "data", "settings_v1a.yml")]
+    settings_files_paths.append(os.path.join(test_dir, "data", "override_v1a.yml"))
+    settings = _read_settings_files(settings_files_paths)
     assert settings == {"topic": "RHEL-override"}
 
 
@@ -44,9 +44,9 @@ def test_read_settings_file_v1b():
 
 def test_override_settings_file_v1b():
     test_dir = os.path.dirname(os.path.abspath(__file__))
-    settings_file_paths = [os.path.join(test_dir, "data", "settings_v1b.yml")]
-    settings_file_paths.append(os.path.join(test_dir, "data", "override_v1b.yml"))
-    settings = _read_settings_files(settings_file_paths)
+    settings_files_paths = [os.path.join(test_dir, "data", "settings_v1b.yml")]
+    settings_files_paths.append(os.path.join(test_dir, "data", "override_v1b.yml"))
+    settings = _read_settings_files(settings_files_paths)
     assert settings == {
         "archs": ["x86_64", "ppc64le"],
         "dci_rhel_agent_cert": False,
@@ -92,9 +92,9 @@ def test_read_settings_file_v1c():
 
 def test_override_settings_file_v1c():
     test_dir = os.path.dirname(os.path.abspath(__file__))
-    settings_file_paths = [os.path.join(test_dir, "data", "settings_v1c.yml")]
-    settings_file_paths.append(os.path.join(test_dir, "data", "override_v1c.yml"))
-    settings = _read_settings_files(settings_file_paths)
+    settings_files_paths = [os.path.join(test_dir, "data", "settings_v1c.yml")]
+    settings_files_paths.append(os.path.join(test_dir, "data", "override_v1c.yml"))
+    settings = _read_settings_files(settings_files_paths)
     assert settings == {
         "download_folder": "/tmp/override",
         "jobs": [
