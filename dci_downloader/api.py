@@ -40,9 +40,7 @@ def get_topic(topic_name):
     t.raise_for_status()
     topics = t.json()["topics"]
     if len(topics) == 0:
-        print("Ensure you have access to topic %s" % topic_name)
-        print("Contact your EPM for more information.")
-        return
+        return None
     return topics[0]
 
 
@@ -53,7 +51,7 @@ def get_topic_by_id(topic_id):
     if len(topic) == 0:
         print("Ensure that topic %s exists or that you have access" % topic_id)
         print("Contact your EPM for more information.")
-        return
+        return None
     return topic
 
 
