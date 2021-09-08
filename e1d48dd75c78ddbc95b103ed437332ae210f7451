@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b76382ec_bd29e1d5",
+        "filename": "dci_downloader/settings.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 586
+      },
+      "writtenOn": "2021-09-08T18:10:35Z",
+      "side": 1,
+      "message": "settings_from_cli will be empty if a settings file path is provided.  Is this ok?  It will prevent a use case where a user provides some settings from a file and others from CLI.",
+      "revId": "e1d48dd75c78ddbc95b103ed437332ae210f7451",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
+    }
+  ]
+}
