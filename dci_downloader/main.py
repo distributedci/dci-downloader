@@ -14,6 +14,20 @@ from dci_downloader.certificates import configure_ssl_certificates
 from dci_downloader.settings import get_settings, exit_if_settings_invalid
 
 
+def _get_new_topic_and_filters_if_available(topic_name, filters):
+    topic = None
+    for channel in ["milestone", "nightly"]:
+        if channel in topic_name:
+            new_topic_name = topic_name.replace("-%s" % channel, "")
+            topic = api.get_topic(new_topic_name)
+            if topic:
+                filters.append({"type": "compose", "tag": channel})
+
+    if topic is None:
+        topic = api.get_topic(topic_name)
+    return topic, filters
+
+
 def download_components(settings):
     if "component_id" in settings and settings["component_id"]:
         component_id = settings["component_id"]
@@ -23,10 +37,11 @@ def download_components(settings):
         components = [component]
     else:
         topic_name = settings["name"]
-        topic = api.get_topic(topic_name)
+        filters = settings.get("filters", [])
+        topic, filters = _get_new_topic_and_filters_if_available(topic_name, filters)
         if topic is None:
             raise Exception("Topic name %s not found" % topic_name)
-        filters = settings.get("filters", [])
+
         components = api.get_components(topic, filters)
     for component in components:
         downloader.download_component(topic, component, settings)
