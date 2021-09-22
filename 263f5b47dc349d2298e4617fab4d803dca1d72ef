@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99604ec1_bed31828",
+        "filename": "dci_downloader/settings.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2021-09-22T14:50:12Z",
+      "side": 1,
+      "message": "Here you\u0027re getting your topics names in a dict (not guaranteed to be ordered)",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "263f5b47dc349d2298e4617fab4d803dca1d72ef",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e3c61cf_34b8f75f",
+        "filename": "dci_downloader/settings.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2021-09-22T14:50:12Z",
+      "side": 1,
+      "message": "Then converting this into a list again from some potentially random order.\n\nTHis may be the cause of \"random\" failing tests.",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 47
+      },
+      "revId": "263f5b47dc349d2298e4617fab4d803dca1d72ef",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
+    }
+  ]
+}
