@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c289dc3_870c9ac1",
+        "filename": "README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 586
+      },
+      "writtenOn": "2021-10-13T15:32:49Z",
+      "side": 1,
+      "message": "Typo: nightly",
+      "revId": "bcd1ca70d7aa261e133427f0b9dc8e35feea03fe",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ec101c_eeaf23e0",
+        "filename": "README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 586
+      },
+      "writtenOn": "2021-10-13T15:32:49Z",
+      "side": 1,
+      "message": "Typo: nightly",
+      "revId": "bcd1ca70d7aa261e133427f0b9dc8e35feea03fe",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0",
+      "unresolved": true
+    }
+  ]
+}
