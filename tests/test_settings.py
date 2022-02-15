@@ -129,6 +129,7 @@ def test_get_settings_read_arguments():
         "with_debug": False,
         "registry": None,
         "filters": [],
+        "tests": [],
     }
     assert settings["version"] == 1
 
@@ -160,6 +161,7 @@ def test_get_settings_read_arguments_download_everything():
         "with_debug": False,
         "registry": None,
         "filters": [],
+        "tests": [],
     }
     assert settings["version"] == 1
 
@@ -200,6 +202,7 @@ def test_get_settings_from_dci_rhel_agent_settings_file_with_only_topic_key():
                 "with_debug": False,
                 "registry": None,
                 "filters": [],
+                "tests": [],
             }
         ],
     }
@@ -244,6 +247,7 @@ def test_get_settings_from_first_dci_rhel_agent_settings_file():
                 "with_debug": False,
                 "registry": None,
                 "filters": [],
+                "tests": [],
             }
         ],
         "version": 1,
@@ -358,6 +362,7 @@ def test_get_settings_with_jobs_key():
                     {"type": "component_type1", "tag": "tag1"},
                     {"type": "component_type2", "tag": "tag2"},
                 ],
+                "tests": ["hardware_cert", "rhcert"],
             },
             {
                 "name": "RHEL-8.1",
@@ -375,6 +380,7 @@ def test_get_settings_with_jobs_key():
                 "component_id": None,
                 "with_debug": False,
                 "filters": [],
+                "tests": [],
             },
         ],
     }
@@ -408,6 +414,7 @@ def test_get_settings_local_repo_added_to_an_old_settings_file():
         "with_debug": False,
         "registry": None,
         "filters": [],
+        "tests": [],
     }
     assert settings["version"] == 1
 
@@ -432,6 +439,7 @@ def test_get_settings_local_repo_with_multiple_topics():
         "with_debug": False,
         "registry": None,
         "filters": [],
+        "tests": [],
     }
     assert settings["topics"][1] == {
         "variants": [],
@@ -446,6 +454,7 @@ def test_get_settings_local_repo_with_multiple_topics():
         "with_debug": False,
         "registry": None,
         "filters": [],
+        "tests": [],
     }
     assert settings["version"] == 1
 
@@ -526,6 +535,7 @@ def test_get_settings_with_debug_without_a_variant():
         "with_debug": True,
         "registry": None,
         "filters": [],
+        "tests": [],
     }
     assert settings["version"] == 1
 
@@ -553,6 +563,7 @@ def test_get_settings_with_debug_with_variants():
         "with_debug": True,
         "registry": None,
         "filters": [],
+        "tests": [],
     }
     assert settings["version"] == 1
 
@@ -580,6 +591,7 @@ def test_nrt_get_settings_with_debug_in_the_cli_overwriting_settings():
         "with_debug": True,
         "registry": None,
         "filters": [],
+        "tests": [],
     }
 
 
@@ -684,6 +696,7 @@ def test_get_settings_v2():
                 "component_id": None,
                 "dci_key_file": ANY,
                 "filters": [],
+                "tests": [],
             },
             {
                 "registry": None,
@@ -703,6 +716,7 @@ def test_get_settings_v2():
                 "filters": [
                     {"type": "compose", "tag": "milestone"},
                 ],
+                "tests": [],
             },
             {
                 "registry": None,
@@ -719,6 +733,7 @@ def test_get_settings_v2():
                 "filters": [
                     {"type": "compose", "tag": "nightly"},
                 ],
+                "tests": ["cki", "hwcert"],
             },
         ],
         "env_variables": {"DCI_API_SECRET": "", "DCI_CLIENT_ID": "", "DCI_CS_URL": ""},
@@ -769,3 +784,19 @@ def test_topic_in_cli_append_topics_array():
         },
     )
     assert len(settings["topics"]) == 4
+
+
+def test_parse_test_in_topic():
+    test_dir = os.path.dirname(os.path.abspath(__file__))
+    settings_file_path = os.path.join(test_dir, "data", "settings_v2.yml")
+    settings = get_settings(
+        sys_args=["--settings", settings_file_path],
+        env_variables={
+            "DCI_CLIENT_ID": "",
+            "DCI_API_SECRET": "",
+            "DCI_CS_URL": "",
+            "DCI_LOCAL_REPO": "/tmp/repo",
+        },
+    )
+
+    assert settings["topics"][2]["tests"] == ["cki", "hwcert"]
