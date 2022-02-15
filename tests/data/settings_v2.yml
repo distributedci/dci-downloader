@@ -5,6 +5,10 @@ topics:
     filters:
       - type: compose
         tag: nightly
+    tests:
+      - hwcert
+      - CKI
+      - cki
   - name: RHEL-8.4
     filters:
       - type: compose
