@@ -1,4 +1,4 @@
 requests==2.22.0
-dciclient==2.1.0
+dciclient==2.2.1
 PyYAML==5.3
 dciauth==2.1.7
