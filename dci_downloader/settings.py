@@ -37,6 +37,7 @@ def _clean_topic(topic):
         for v in variants
     ]
     filters = topic.get("filters", [])
+    tests = topic.get("tests", [])
     return {
         "name": name,
         "components": components,
@@ -50,6 +51,7 @@ def _clean_topic(topic):
         "component_id": component_id,
         "with_debug": with_debug,
         "filters": filters,
+        "tests": sorted(set([t.lower() for t in tests]))
     }
 
 
