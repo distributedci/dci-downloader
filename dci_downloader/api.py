@@ -20,12 +20,16 @@ TEN_SECONDS = 10
 REQUESTS_TIMEOUT = (FIVE_SECONDS, TEN_SECONDS)
 
 
-def check_repo_is_accessible():
+def get_repo_url(settings):
+    return settings["env_variables"].get(
+        "DCI_REPO_URL", "https://repo.distributed-ci.io/"
+    )
+
+
+def check_repo_is_accessible(settings):
     try:
-        requests.get(
-            "https://repo.distributed-ci.io/",
-            timeout=REQUESTS_TIMEOUT,
-        )
+        dci_repo_url = get_repo_url(settings)
+        requests.get(dci_repo_url, timeout=REQUESTS_TIMEOUT)
     except requests.exceptions.Timeout:
         print("Timeout. dci-downloader cannot access repo.distributed-ci.io server.")
         if os.getenv("HTTP_PROXY") or os.getenv("HTTPS_PROXY"):
@@ -122,8 +126,10 @@ def cert_is_valid(cert_file):
         return False
 
 
-def get_base_url(topic, component):
-    return "https://repo.distributed-ci.io/%s/%s/%s" % (
+def get_base_url(settings, topic, component):
+    dci_repo_url = get_repo_url(settings)
+    return "%s%s/%s/%s" % (
+        dci_repo_url,
         topic["product_id"],
         topic["id"],
         component["id"],
@@ -156,7 +162,7 @@ def retry(tries=3, delay=2, multiplier=2):
 
 
 @retry()
-def get_files_list(base_url, settings):
+def get_files_list(settings, base_url):
     print("Download DCI file list, it may take a few seconds")
     files_list_url = "%s/dci_files_list.json" % base_url
     key = settings["dci_key_file"]
@@ -167,7 +173,8 @@ def get_files_list(base_url, settings):
 
 
 @retry()
-def get_container_images_list(base_url, settings):
+def get_container_images_list(settings, topic, component):
+    base_url = get_base_url(settings, topic, component)
     containers_list_url = "%s/images_list.yaml" % base_url
     key = settings["dci_key_file"]
     cert = settings["dci_cert_file"]

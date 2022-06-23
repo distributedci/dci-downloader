@@ -32,8 +32,8 @@ def clean_download_folder(files_list, download_folder):
 
 def download_component(settings, topic, component):
     print("Download component %s" % component["name"])
-    base_url = get_base_url(topic, component)
-    files_list = get_files_list(base_url, settings)
+    base_url = get_base_url(settings, topic, component)
+    files_list = get_files_list(settings, base_url)
     if component["type"].lower() == "compose":
         files_list = filter_files_list(files_list, settings)
     download_folder = get_component_folder(settings, topic, component)
@@ -43,4 +43,4 @@ def download_component(settings, topic, component):
     download_files(files_to_download["files"], settings)
     recreate_symlinks(files_list["symlinks"], download_folder)
     if settings.get("registry", None):
-        mirror_container_images(topic, component, settings)
+        mirror_container_images(settings, topic, component)
