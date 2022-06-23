@@ -11,7 +11,11 @@ DCI_CONTAINER_RE = re.compile(r"^(?P<registry>.+?)/(?P<image>.+):(?P<tag>.+)$")
 
 def dci_image_info(dci_container):
     m = DCI_CONTAINER_RE.match(dci_container)
-    return m.groupdict()
+    image_info = m.groupdict()
+    image_info["registry"] = image_info["registry"].replace(
+        ".distributed-ci.io", ".aws.distributed-ci.io"
+    )
+    return image_info
 
 
 def dci_images_list_yaml_to_skopeo_format(
