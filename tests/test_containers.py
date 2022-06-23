@@ -9,7 +9,7 @@ def test_dci_image_info():
     dci_image = "registry.distributed-ci.io/rhosp16/openstack-base:16.2_20210215.1"
     image_info = dci_image_info(dci_image)
     assert image_info == {
-        "registry": "registry.distributed-ci.io",
+        "registry": "registry.aws.distributed-ci.io",
         "image": "rhosp16/openstack-base",
         "tag": "16.2_20210215.1",
     }
@@ -26,8 +26,8 @@ def test_images_list_yaml_to_skopeo_yaml():
     skopeo_format = dci_images_list_yaml_to_skopeo_format(
         images_list_yaml, "toto", "superhardtoguess"
     )
-    assert "registry.distributed-ci.io" in skopeo_format.keys()
-    reg = skopeo_format["registry.distributed-ci.io"]
+    assert "registry.aws.distributed-ci.io" in skopeo_format.keys()
+    reg = skopeo_format["registry.aws.distributed-ci.io"]
     assert "credentials" in reg
     assert "username" in reg["credentials"]
     assert reg["credentials"]["username"] == "toto"
