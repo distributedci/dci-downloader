@@ -110,9 +110,8 @@ def _merge_settings(settings):
             k = "name" if "name" in topic else "topic"
             topics_by_name[topic[k]].update(topic)
     s = {}
-    s.update(settings[0])
-    s.update(settings[1])
-    s.update(settings[2])
+    for setting in settings:
+        s.update(setting)
     s["topics"] = list(topics_by_name.values())
     return s
 
