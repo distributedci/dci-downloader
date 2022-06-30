@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f1cce0_d742754a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2022-06-30T11:57:06Z",
+      "side": 1,
+      "message": "This one needs Workflow-1 since it should be required only for testing.",
+      "revId": "0ebb7b02818f04e5d978b5184ac7a9775a70faa9",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    }
+  ]
+}
