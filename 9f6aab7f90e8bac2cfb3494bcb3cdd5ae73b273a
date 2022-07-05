@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d798b4_3b209d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 606
+      },
+      "writtenOn": "2022-07-05T14:26:39Z",
+      "side": 1,
+      "message": "Thanks for the explanation in the daily.  LGTM. 😊",
+      "revId": "9f6aab7f90e8bac2cfb3494bcb3cdd5ae73b273a",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    }
+  ]
+}
