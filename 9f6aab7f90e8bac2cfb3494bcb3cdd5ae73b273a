@@ -16,6 +16,23 @@
       "message": "Thanks for the explanation in the daily.  LGTM. 😊",
       "revId": "9f6aab7f90e8bac2cfb3494bcb3cdd5ae73b273a",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d51de5_bbfd5c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2022-07-05T15:33:49Z",
+      "side": 1,
+      "message": "LGTM.\n\nTested for OSP16.1 topic both against OVH (without flags) \u0026 AWS (with new flag) infras.",
+      "revId": "9f6aab7f90e8bac2cfb3494bcb3cdd5ae73b273a",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
