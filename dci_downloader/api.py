@@ -22,9 +22,9 @@ REQUESTS_TIMEOUT = (FIVE_SECONDS, TEN_SECONDS)
 
 def check_repo_is_accessible(topic_info):
     try:
-        requests.get(topic_info["repo_url"], timeout=REQUESTS_TIMEOUT)
+        requests.get(topic_info["api_url"], timeout=REQUESTS_TIMEOUT)
     except requests.exceptions.Timeout:
-        print("Timeout. dci-downloader cannot access repo.distributed-ci.io server.")
+        print("Timeout. dci-downloader cannot access %s server." % topic_info["api_url"])
         if os.getenv("HTTP_PROXY") or os.getenv("HTTPS_PROXY"):
             print("You configured a proxy. Check your proxy information.")
         print("Exiting...")
@@ -119,11 +119,9 @@ def cert_is_valid(cert_file):
         return False
 
 
-def get_base_url(topic_info, topic, component):
-    return "%s/%s/%s/%s" % (
-        topic_info["repo_url"],
-        topic["product_id"],
-        topic["id"],
+def get_base_url(topic_info, component):
+    return "%s/api/v1/components/%s/files" % (
+        topic_info["api_url"],
         component["id"],
     )
 
@@ -165,8 +163,8 @@ def get_files_list(topic_info, base_url):
 
 
 @retry()
-def get_container_images_list(topic_info, topic, component):
-    base_url = get_base_url(topic_info, topic, component)
+def get_container_images_list(topic_info, component):
+    base_url = get_base_url(topic_info, component)
     containers_list_url = "%s/images_list.yaml" % base_url
     key = topic_info["dci_key_file"]
     cert = topic_info["dci_cert_file"]

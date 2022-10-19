@@ -74,7 +74,7 @@ def skopeo_sync(skopeo_yaml_source, destination_registry, skopeo_bin="skopeo"):
 
 def mirror_container_images(topic_info, topic, component):
     if "registry" in topic["data"]:
-        images_list = get_container_images_list(topic_info, topic, component)
+        images_list = get_container_images_list(topic_info, component)
         skopeo_yaml = dci_images_list_yaml_to_skopeo_format(
             images_list,
             topic["data"]["registry"]["login"],

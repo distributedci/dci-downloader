@@ -37,9 +37,9 @@ def _clean_topic(topic_info):
         for v in variants
     ]
     filters = topic_info.get("filters", [])
-    repo_url = topic_info["repo_url"]
-    if repo_url.endswith("/"):
-        repo_url = repo_url[:-1]
+    api_url = topic_info["api_url"]
+    if api_url.endswith("/"):
+        api_url = api_url[:-1]
     return {
         "name": name,
         "components": components,
@@ -50,7 +50,7 @@ def _clean_topic(topic_info):
         "dci_key_file": topic_info["dci_key_file"],
         "dci_cert_file": topic_info["dci_cert_file"],
         "remoteci_id": topic_info["remoteci_id"],
-        "repo_url": repo_url,
+        "api_url": api_url,
         "registry": topic_info["registry"],
         "component_id": component_id,
         "with_debug": with_debug,
@@ -68,7 +68,7 @@ def _clean_settings(settings):
         topic["dci_key_file"] = key
         topic["dci_cert_file"] = crt
         topic["remoteci_id"] = settings.get("remoteci_id")
-        topic["repo_url"] = settings.get("repo_url", "https://repo.distributed-ci.io")
+        topic["api_url"] = settings.get("api_url", "https://api.distributed-ci.io")
         topic["registry"] = settings["registry"]
         if settings["with_debug"]:
             topic["with_debug"] = settings["with_debug"]
@@ -130,14 +130,14 @@ def get_settings(sys_args, env_variables={}):
         "download_folder": env_variables.get("DCI_LOCAL_REPO"),
         "registry": env_variables.get("DCI_REGISTRY"),
         "remoteci_id": _get_remoteci_id(env_variables),
-        "repo_url": env_variables.get("DCI_REPO_URL"),
+        "api_url": env_variables.get("DCI_CS_URL"),
     }
 
     cli_arguments = parse_arguments(sys_args)
     settings_from_cli = {
         "download_folder": cli_arguments["download_folder"],
         "registry": cli_arguments["registry"],
-        "repo_url": cli_arguments["repo_url"],
+        "api_url": cli_arguments["api_url"],
         "topics": [],
         "with_debug": cli_arguments["with_debug"],
     }

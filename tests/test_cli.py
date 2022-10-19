@@ -276,11 +276,11 @@ def test_parsing_repo():
         [
             "OSP16.1",
             "/tmp/repo",
-            "--dci-repo-url",
-            "https://repo2.distributed-ci.io/",
+            "--dci-cs-url",
+            "https://api.distributed-ci.io",
         ]
     )
-    assert args["repo_url"] == "https://repo2.distributed-ci.io/"
+    assert args["api_url"] == "https://api.distributed-ci.io"
 
 
 def test_parsing_local_repo():

@@ -32,7 +32,7 @@ def clean_download_folder(files_list, download_folder):
 
 def download_component(topic_info, topic, component):
     print("Download component %s" % component["name"])
-    base_url = get_base_url(topic_info, topic, component)
+    base_url = get_base_url(topic_info, component)
     files_list = get_files_list(topic_info, base_url)
     if component["type"].lower() == "compose":
         files_list = filter_files_list(topic_info, files_list)

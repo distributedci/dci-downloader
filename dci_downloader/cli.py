@@ -101,9 +101,9 @@ def parse_arguments(arguments):
         default=None,
     )
     parser.add_argument(
-        "--dci-repo-url",
-        help="repo url used to download components",
-        dest="repo_url",
+        "--dci-cs-url",
+        help="control server url used to download components",
+        dest="api_url",
         default=None,
     )
     parser.add_argument(

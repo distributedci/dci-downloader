@@ -115,13 +115,17 @@ def test_override_settings_file_v1c():
 def test_get_settings_read_arguments():
     settings = get_settings(
         sys_args=["RHEL-8", "/tmp/repo2", "--arch", "ppc64le", "--variant", "BaseOS"],
-        env_variables={"DCI_CLIENT_ID": "", "DCI_API_SECRET": "", "DCI_CS_URL": ""},
+        env_variables={
+            "DCI_CLIENT_ID": "",
+            "DCI_API_SECRET": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
+        },
     )
     assert settings[0] == {
         "variants": [{"name": "BaseOS", "with_debug": False, "with_iso": False}],
         "download_everything": False,
         "download_folder": "/tmp/repo2",
-        "repo_url": "https://repo.distributed-ci.io",
+        "api_url": "https://api.distributed-ci.io",
         "archs": ["ppc64le"],
         "component_id": None,
         "remoteci_id": None,
@@ -146,13 +150,17 @@ def test_get_settings_read_arguments_with_component_id():
 def test_get_settings_read_arguments_download_everything():
     settings = get_settings(
         sys_args=["RHEL-8", "/tmp/repo3", "--all"],
-        env_variables={"DCI_CLIENT_ID": "", "DCI_API_SECRET": "", "DCI_CS_URL": ""},
+        env_variables={
+            "DCI_CLIENT_ID": "",
+            "DCI_API_SECRET": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
+        },
     )
     assert settings[0] == {
         "variants": [],
         "download_everything": True,
         "download_folder": "/tmp/repo3",
-        "repo_url": "https://repo.distributed-ci.io",
+        "api_url": "https://api.distributed-ci.io",
         "archs": ["x86_64"],
         "component_id": None,
         "remoteci_id": None,
@@ -174,7 +182,7 @@ def test_get_settings_from_dci_rhel_agent_settings_file_with_only_topic_key():
         env_variables={
             "DCI_CLIENT_ID": "remoteci/9dd94b70-1707-46c5-a2bb-661e8d5d4212",
             "DCI_API_SECRET": "",
-            "DCI_CS_URL": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
             "DCI_LOCAL_REPO": "/tmp/repo4",
         },
     )
@@ -183,7 +191,7 @@ def test_get_settings_from_dci_rhel_agent_settings_file_with_only_topic_key():
             "variants": [],
             "download_everything": False,
             "download_folder": "/tmp/repo4",
-            "repo_url": "https://repo.distributed-ci.io",
+            "api_url": "https://api.distributed-ci.io",
             "archs": ["x86_64"],
             "component_id": None,
             "remoteci_id": "9dd94b70-1707-46c5-a2bb-661e8d5d4212",
@@ -206,7 +214,7 @@ def test_get_settings_from_first_dci_rhel_agent_settings_file():
         env_variables={
             "DCI_CLIENT_ID": "remoteci/66194b70-46c5-1707-a2bb-9dde8d5d4212",
             "DCI_API_SECRET": "",
-            "DCI_CS_URL": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
             "DCI_LOCAL_REPO": "/tmp/repo5",
         },
     )
@@ -219,7 +227,7 @@ def test_get_settings_from_first_dci_rhel_agent_settings_file():
             ],
             "download_everything": False,
             "download_folder": "/tmp/repo5",
-            "repo_url": "https://repo.distributed-ci.io",
+            "api_url": "https://api.distributed-ci.io",
             "archs": ["x86_64", "ppc64le"],
             "component_id": None,
             "remoteci_id": "66194b70-46c5-1707-a2bb-9dde8d5d4212",
@@ -242,7 +250,7 @@ def test_should_not_raise_an_exception_settings_are_valid():
                 env_variables={
                     "DCI_CLIENT_ID": "remoteci/9dd94b70-1707-46c5-a2bb-661e8d5d4212",
                     "DCI_API_SECRET": "jSbJwfCdIfq12gwHAAtg5JXSBTO3wj0xkG7oW3DlqyM7bXahPRrfZlqmSv3BhmAy",
-                    "DCI_CS_URL": "https://distributed-ci.io",
+                    "DCI_CS_URL": "https://api.distributed-ci.io/",
                 },
             )
         )
@@ -267,7 +275,7 @@ def test_exit_if_settings_invalid_without_download_folder():
                 env_variables={
                     "DCI_CLIENT_ID": "remoteci/66194b70-46c5-1707-a2bb-9dde8d5d4212",
                     "DCI_API_SECRET": "",
-                    "DCI_CS_URL": "",
+                    "DCI_CS_URL": "https://api.distributed-ci.io/",
                 },
             )
         )
@@ -299,7 +307,11 @@ def test_get_settings_with_jobs_key():
     settings_file_path = os.path.join(test_dir, "data", "settings_v1c.yml")
     settings = get_settings(
         sys_args=["--settings", settings_file_path],
-        env_variables={"DCI_CLIENT_ID": "", "DCI_API_SECRET": "", "DCI_CS_URL": ""},
+        env_variables={
+            "DCI_CLIENT_ID": "",
+            "DCI_API_SECRET": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
+        },
     )
     assert settings == [
         {
@@ -312,7 +324,7 @@ def test_get_settings_with_jobs_key():
             ],
             "download_everything": False,
             "download_folder": "/tmp/repo10",
-            "repo_url": "https://repo.distributed-ci.io",
+            "api_url": "https://api.distributed-ci.io",
             "dci_key_file": ANY,
             "dci_cert_file": ANY,
             "registry": None,
@@ -334,7 +346,7 @@ def test_get_settings_with_jobs_key():
             ],
             "download_everything": False,
             "download_folder": "/tmp/repo10",
-            "repo_url": "https://repo.distributed-ci.io",
+            "api_url": "https://api.distributed-ci.io",
             "dci_key_file": ANY,
             "dci_cert_file": ANY,
             "registry": None,
@@ -354,7 +366,7 @@ def test_get_settings_local_repo_added_to_an_old_settings_file():
         env_variables={
             "DCI_CLIENT_ID": "",
             "DCI_API_SECRET": "",
-            "DCI_CS_URL": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
             "DCI_LOCAL_REPO": "/tmp/repo4",
         },
     )
@@ -365,7 +377,7 @@ def test_get_settings_local_repo_added_to_an_old_settings_file():
         ],
         "download_everything": False,
         "download_folder": "/tmp/repo4",
-        "repo_url": "https://repo.distributed-ci.io",
+        "api_url": "https://api.distributed-ci.io",
         "archs": ["x86_64", "ppc64le"],
         "component_id": None,
         "remoteci_id": None,
@@ -384,13 +396,17 @@ def test_get_settings_local_repo_with_multiple_topics():
     settings_file_path = os.path.join(test_dir, "data", "settings_v1e.yml")
     settings = get_settings(
         sys_args=["--settings", settings_file_path],
-        env_variables={"DCI_CLIENT_ID": "", "DCI_API_SECRET": "", "DCI_CS_URL": ""},
+        env_variables={
+            "DCI_CLIENT_ID": "",
+            "DCI_API_SECRET": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
+        },
     )
     assert settings[0] == {
         "variants": [],
         "download_everything": False,
         "download_folder": "/tmp/repo6",
-        "repo_url": "https://repo.distributed-ci.io",
+        "api_url": "https://api.distributed-ci.io",
         "archs": ["x86_64"],
         "component_id": None,
         "remoteci_id": None,
@@ -406,7 +422,7 @@ def test_get_settings_local_repo_with_multiple_topics():
         "variants": [],
         "download_everything": False,
         "download_folder": "/tmp/repo6",
-        "repo_url": "https://repo.distributed-ci.io",
+        "api_url": "https://api.distributed-ci.io",
         "archs": ["x86_64"],
         "component_id": None,
         "remoteci_id": None,
@@ -437,7 +453,7 @@ def test_get_settings_set_ssl_files_to_default_if_not_setted():
         env_variables={
             "DCI_CLIENT_ID": "remoteci/9dd94b70-1707-46c5-a2bb-661e8d5d4212",
             "DCI_API_SECRET": "",
-            "DCI_CS_URL": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
             "XDG_DATA_HOME": "/home/dci/.local/share",
         },
     )
@@ -452,7 +468,7 @@ def test_get_settings_set_ssl_file_from_env():
         env_variables={
             "DCI_CLIENT_ID": "remoteci/9dd94b70-1707-46c5-a2bb-661e8d5d4212",
             "DCI_API_SECRET": "",
-            "DCI_CS_URL": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
             "DCI_KEY_FILE": "/etc/dci-rhel-agent/dci.key",
             "DCI_CERT_FILE": "/etc/dci-rhel-agent/dci.crt",
         },
@@ -479,13 +495,17 @@ def test_get_settings_with_debug_without_a_variant():
     settings_file_path = os.path.join(test_dir, "data", "settings_v1g.yml")
     settings = get_settings(
         sys_args=["--settings", settings_file_path],
-        env_variables={"DCI_CLIENT_ID": "", "DCI_API_SECRET": "", "DCI_CS_URL": ""},
+        env_variables={
+            "DCI_CLIENT_ID": "",
+            "DCI_API_SECRET": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
+        },
     )
     assert settings[0] == {
         "variants": [],
         "download_everything": False,
         "download_folder": "/var/www/html",
-        "repo_url": "https://repo.distributed-ci.io",
+        "api_url": "https://api.distributed-ci.io",
         "archs": ["ppc64le"],
         "component_id": None,
         "remoteci_id": None,
@@ -504,7 +524,11 @@ def test_get_settings_with_debug_with_variants():
     settings_file_path = os.path.join(test_dir, "data", "settings_v1h.yml")
     settings = get_settings(
         sys_args=["--settings", settings_file_path],
-        env_variables={"DCI_CLIENT_ID": "", "DCI_API_SECRET": "", "DCI_CS_URL": ""},
+        env_variables={
+            "DCI_CLIENT_ID": "",
+            "DCI_API_SECRET": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
+        },
     )
     assert settings[0] == {
         "variants": [
@@ -513,7 +537,7 @@ def test_get_settings_with_debug_with_variants():
         ],
         "download_everything": False,
         "download_folder": "/var/www/html",
-        "repo_url": "https://repo.distributed-ci.io",
+        "api_url": "https://api.distributed-ci.io",
         "archs": ["x86_64"],
         "component_id": None,
         "remoteci_id": None,
@@ -532,7 +556,11 @@ def test_nrt_get_settings_with_debug_in_the_cli_overwriting_settings():
     settings_file_path = os.path.join(test_dir, "data", "settings_v1l.yml")
     settings = get_settings(
         sys_args=["--settings", settings_file_path, "--debug"],
-        env_variables={"DCI_CLIENT_ID": "", "DCI_API_SECRET": "", "DCI_CS_URL": ""},
+        env_variables={
+            "DCI_CLIENT_ID": "",
+            "DCI_API_SECRET": "",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
+        },
     )
     assert settings[0] == {
         "variants": [
@@ -541,7 +569,7 @@ def test_nrt_get_settings_with_debug_in_the_cli_overwriting_settings():
         ],
         "download_everything": False,
         "download_folder": "/var/www/html",
-        "repo_url": "https://repo.distributed-ci.io",
+        "api_url": "https://api.distributed-ci.io",
         "archs": ["x86_64"],
         "component_id": None,
         "remoteci_id": None,
@@ -641,8 +669,7 @@ def test_get_settings_v2():
         env_variables={
             "DCI_CLIENT_ID": "",
             "DCI_API_SECRET": "",
-            "DCI_CS_URL": "",
-            "DCI_REPO_URL": "https://repo2.distributed-ci.io/",
+            "DCI_CS_URL": "https://api.distributed-ci.io/",
         },
     )
 
@@ -657,7 +684,7 @@ def test_get_settings_v2():
             "download_everything": False,
             "with_debug": False,
             "download_folder": "/var/www/html",
-            "repo_url": "https://repo2.distributed-ci.io",
+            "api_url": "https://api.distributed-ci.io",
             "component_id": None,
             "remoteci_id": None,
             "dci_key_file": ANY,
@@ -676,7 +703,7 @@ def test_get_settings_v2():
             "download_everything": False,
             "with_debug": False,
             "download_folder": "/var/www/html",
-            "repo_url": "https://repo2.distributed-ci.io",
+            "api_url": "https://api.distributed-ci.io",
             "component_id": None,
             "remoteci_id": None,
             "dci_key_file": ANY,
@@ -694,7 +721,7 @@ def test_get_settings_v2():
             "download_everything": False,
             "with_debug": False,
             "download_folder": "/var/www/html",
-            "repo_url": "https://repo2.distributed-ci.io",
+            "api_url": "https://api.distributed-ci.io",
             "component_id": None,
             "remoteci_id": None,
             "dci_key_file": ANY,
