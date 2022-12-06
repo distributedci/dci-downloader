@@ -5,7 +5,7 @@
 %global summary DCI downloader used to download Red Hat products
 
 Name:             %{srcname}
-Version:          3.0.0
+Version:          3.1.0
 Release:          1.VERS%{?dist}
 Summary:          %{summary}
 
@@ -78,6 +78,8 @@ Requires:       skopeo >= 0.1.41
 %{_bindir}/%{srcname}
 
 %changelog
+* Thu Feb 09 2023 Guillaume Vincent <gvincent@redhat.com> - 3.1.0-1
+- Download component on s3 if available
 * Tue Jan 10 2023 Guillaume Vincent <gvincent@redhat.com> 3.0.0-1
 - Build also python3-dci-downloader on EL7
 * Tue Jul 05 2022 Guillaume Vincent <fcharlie@redhat.com> - 2.9.0-1
