@@ -6,7 +6,7 @@
 %global srcname dci-downloader
 
 Name:             dci-downloader
-Version:          2.9.0
+Version:          2.10.0
 Release:          1.VERS%{?dist}
 Summary:          DCI Downloader
 License:          ASL 2.0
@@ -69,6 +69,8 @@ DCI downloader used to download Red Hat products
 %{_bindir}/%{srcname}
 
 %changelog
+* Tue Dec 06 2022 Guillaume Vincent <fcharlie@redhat.com> - 2.10.0-1
+- Download component on s3 if available
 * Tue Jul 05 2022 Guillaume Vincent <fcharlie@redhat.com> - 2.9.0-1
 - Make dci repo url configurable
 * Wed Apr 14 2021 François Charlier <fcharlie@redhat.com> - 2.8.0-2
