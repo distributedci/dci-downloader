@@ -2,3 +2,4 @@ requests==2.22.0
 dciclient==2.1.0
 PyYAML==5.3
 dciauth==2.1.7
+futures; python_version < '3.0'

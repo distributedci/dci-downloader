@@ -5,7 +5,7 @@
 %global summary DCI downloader used to download Red Hat products
 
 Name:             %{srcname}
-Version:          3.0.0
+Version:          3.1.0
 Release:          1.VERS%{?dist}
 Summary:          %{summary}
 
@@ -26,9 +26,13 @@ BuildRequires:    python2-setuptools
 BuildRequires:    python-requests
 BuildRequires:    python-dciclient
 BuildRequires:    PyYAML
+Requires:         python2-setuptools
+Requires:         python2-futures
 Requires:         python-requests
 Requires:         python-dciclient
 Requires:         PyYAML
+Provides:         dci-downloader
+Obsoletes:        dci-downloader
 %{?python_provide:%python_provide python2-%{srcname}}
 
 %description -n python2-%{srcname}
@@ -45,6 +49,8 @@ Requires:       python3-PyYAML
 Requires:       python3-requests
 Requires:       python3-dciclient
 Requires:       skopeo >= 0.1.41
+Provides:       dci-downloader
+Obsoletes:      dci-downloader
 %{?python_provide:%python_provide python3-%{srcname}}
 
 %description -n python3-%{srcname}
@@ -78,6 +84,8 @@ Requires:       skopeo >= 0.1.41
 %{_bindir}/%{srcname}
 
 %changelog
+* Thu Feb 09 2023 Guillaume Vincent <gvincent@redhat.com> - 3.1.0-1
+- Download component on s3 if available
 * Tue Jan 10 2023 Guillaume Vincent <gvincent@redhat.com> 3.0.0-1
 - Build also python3-dci-downloader on EL7
 * Tue Jul 05 2022 Guillaume Vincent <fcharlie@redhat.com> - 2.9.0-1
