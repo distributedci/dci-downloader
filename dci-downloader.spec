@@ -1,7 +1,7 @@
 %global name dci-downloader
 
 Name:             dci-downloader
-Version:          3.0.0
+Version:          3.1.0
 Release:          1.VERS%{?dist}
 Summary:          DCI Downloader
 License:          ASL 2.0
@@ -37,6 +37,8 @@ DCI downloader used to download Red Hat products
 %{_bindir}/%{name}
 
 %changelog
+* Thu Jan 05 2023 Guillaume Vincent <fcharlie@redhat.com> - 3.1.0-1
+- Download component on s3 if available
 * Thu Jan 05 2023 Guillaume Vincent <fcharlie@redhat.com> - 3.0.0-1
 - Use only python3 rpms
 * Tue Jul 05 2022 Guillaume Vincent <fcharlie@redhat.com> - 2.9.0-1
