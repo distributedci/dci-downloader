@@ -1,39 +1,15 @@
-%if 0%{?rhel} && 0%{?rhel} < 8
-%global is_EL7 1
-%endif
 %global srcname dci-downloader
 %global summary DCI downloader used to download Red Hat products
 
 Name:             %{srcname}
-Version:          3.0.0
+Version:          3.0.1
 Release:          1.VERS%{?dist}
 Summary:          %{summary}
 
 License:          ASL 2.0
 URL:              https://github.com/redhat-cip/%{srcname}
-Source0:          %{srcname}-%{version}.tar.gz
-
 BuildArch:        noarch
-
-%description
-%{summary}
-
-%if 0%{?is_EL7}
-%package -n python2-%{srcname}
-Summary: %{summary}
-BuildRequires:    python2-devel
-BuildRequires:    python2-setuptools
-BuildRequires:    python-requests
-BuildRequires:    python-dciclient
-BuildRequires:    PyYAML
-Requires:         python-requests
-Requires:         python-dciclient
-Requires:         PyYAML
-%{?python_provide:%python_provide python2-%{srcname}}
-
-%description -n python2-%{srcname}
-%{summary}
-%endif
+Source0:          %{srcname}-%{version}.tar.gz
 
 %package -n python3-%{srcname}
 Summary: %{summary}
@@ -47,6 +23,7 @@ Requires:       python3-dciclient
 Requires:       skopeo >= 0.1.41
 %{?python_provide:%python_provide python3-%{srcname}}
 
+
 %description -n python3-%{srcname}
 %{summary}
 
@@ -54,30 +31,20 @@ Requires:       skopeo >= 0.1.41
 %autosetup -n %{srcname}-%{version}
 
 %build
-%if 0%{?is_EL7}
-%py2_build
-%endif
 %py3_build
 
 %install
 %py3_install
-%if 0%{?is_EL7}
-%py2_install
 
 %files -n python2-%{srcname}
-%license LICENSE
-%doc README.md
-%{python2_sitelib}/*
-%{_bindir}/%{srcname}
-%endif
-
-%files -n python3-%{srcname}
 %license LICENSE
 %doc README.md
 %{python3_sitelib}/*
 %{_bindir}/%{srcname}
 
 %changelog
+* Fri Feb 03 2023 Guillaume Vincent <gvincent@redhat.com> - 3.0.1-1
+- Use only python3 rpms
 * Tue Jan 10 2023 Guillaume Vincent <gvincent@redhat.com> 3.0.0-1
 - Build also python3-dci-downloader on EL7
 * Tue Jul 05 2022 Guillaume Vincent <fcharlie@redhat.com> - 2.9.0-1
