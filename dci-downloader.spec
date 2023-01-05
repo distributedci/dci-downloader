@@ -1,31 +1,14 @@
-%if 0%{?rhel} && 0%{?rhel} < 8
-%global with_python2 1
-%else
-%global with_python3 1
-%endif
-%global srcname dci-downloader
+%global name dci-downloader
 
 Name:             dci-downloader
-Version:          2.9.0
+Version:          3.0.0
 Release:          1.VERS%{?dist}
 Summary:          DCI Downloader
 License:          ASL 2.0
-URL:              https://github.com/redhat-cip/%{srcname}
+URL:              https://github.com/redhat-cip/%{name}
 BuildArch:        noarch
-Source0:          %{srcname}-%{version}.tar.gz
+Source0:          %{name}-%{version}.tar.gz
 
-%if 0%{?with_python2}
-BuildRequires:    python2-devel
-BuildRequires:    python2-setuptools
-BuildRequires:    python-requests
-BuildRequires:    python-dciclient
-BuildRequires:    PyYAML
-Requires:         python-requests
-Requires:         python-dciclient
-Requires:         PyYAML
-%endif
-
-%if 0%{?with_python3}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-requests
@@ -34,41 +17,28 @@ Requires:       python3-PyYAML
 Requires:       python3-requests
 Requires:       python3-dciclient
 Requires:       skopeo >= 0.1.41
-%endif
 
 %description
 DCI downloader used to download Red Hat products
 
 %prep
-%autosetup -n %{srcname}-%{version}
+%autosetup -n %{name}-%{version}
 
 %build
-%if 0%{?with_python2}
-%py2_build
-%endif
-%if 0%{?with_python3}
 %py3_build
-%endif
 
 %install
-%if 0%{?with_python2}
-%py2_install
-%endif
-%if 0%{?with_python3}
 %py3_install
-%endif
 
 %files
 %license LICENSE
 %doc README.md
-%if 0%{?with_python2}
-%{python2_sitelib}/*
-%else
 %{python3_sitelib}/*
-%endif
-%{_bindir}/%{srcname}
+%{_bindir}/%{name}
 
 %changelog
+* Thu Jan 05 2023 Guillaume Vincent <fcharlie@redhat.com> - 3.0.0-1
+- Remove py27 build
 * Tue Jul 05 2022 Guillaume Vincent <fcharlie@redhat.com> - 2.9.0-1
 - Make dci repo url configurable
 * Wed Apr 14 2021 François Charlier <fcharlie@redhat.com> - 2.8.0-2
