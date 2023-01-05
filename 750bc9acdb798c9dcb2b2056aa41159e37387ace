@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3375b4_55686f7b",
+        "filename": "dci-downloader.spec",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1440
+      },
+      "writtenOn": "2023-01-05T20:06:32Z",
+      "side": 1,
+      "message": "This will not work",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "750bc9acdb798c9dcb2b2056aa41159e37387ace",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    }
+  ]
+}
