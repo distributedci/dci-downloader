@@ -22,6 +22,30 @@
       },
       "revId": "750bc9acdb798c9dcb2b2056aa41159e37387ace",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea58a004_3f19782c",
+        "filename": "dci-downloader.spec",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1440
+      },
+      "writtenOn": "2023-02-03T12:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc3375b4_55686f7b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "750bc9acdb798c9dcb2b2056aa41159e37387ace",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
