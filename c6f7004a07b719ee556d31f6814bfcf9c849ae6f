@@ -22,6 +22,30 @@
       },
       "revId": "c6f7004a07b719ee556d31f6814bfcf9c849ae6f",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b153f3d1_b2a7fae8",
+        "filename": "dci-downloader.spec",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2023-02-06T17:04:41Z",
+      "side": 1,
+      "message": "To be more exact, on EL7+EPEL7:\n\ndnf install python3-requests \u003c- installs python34-requests\n\nyum install python3-requests \u003c- installs python36-requests\n\nChanging python3-requests to python36-requests for EL7 would ensuire that we have the correct version installed in both situations.\n\nNote: this would have to be fixed in the dciclient package too.",
+      "parentUuid": "96e7b747_be64fac7",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "c6f7004a07b719ee556d31f6814bfcf9c849ae6f",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
