@@ -16,6 +16,115 @@
       "message": "recheck",
       "revId": "96b74d907bd8158fd8d81e5a39ecf9d2dc5b4823",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4823d06_4d251f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2023-02-15T16:15:01Z",
+      "side": 1,
+      "message": "EL8 gives:\n\n[root@457495dbac49 /]# dci-downloader RHEL-8.6 /tmp/RHEL86 --component-id f90603ec-a6fe-459d-8407-0b323969319a\nDownload component RHEL-8.6.0-updates-20230214.4\nDownload DCI file list, it may take a few seconds\nComponent size 19 GB\nFree space 192 GB\nCan\u0027t pickle local object \u0027build_s3_context.\u003clocals\u003e.S3Context\u0027\nCan\u0027t pickle local object \u0027build_s3_context.\u003clocals\u003e.S3Context\u0027\nCan\u0027t pickle local object \u0027build_s3_context.\u003clocals\u003e.S3Context\u0027\nCan\u0027t pickle local object \u0027build_s3_context.\u003clocals\u003e.S3Context\u0027\nCan\u0027t pickle local object \u0027build_s3_context.\u003clocals\u003e.S3Context\u0027\nCan\u0027t pickle local object \u0027build_s3_context.\u003clocals\u003e.S3Context\u0027\n[…]\n[root@457495dbac49 /]# echo $?\n0\n\nEL7 gives:\n\n[root@05aa7f35af4c /]# dci-downloader RHEL-8.6 /tmp/RHEL86 --component-id f90603ec-a6fe-459d-8407-0b323969319a\nDownload component RHEL-8.6.0-updates-20230214.4\nDownload DCI file list, it may take a few seconds\nComponent size 19 GB\nFree space 192 GB\n__exit__\n[root@05aa7f35af4c /]# echo $?\n1",
+      "revId": "96b74d907bd8158fd8d81e5a39ecf9d2dc5b4823",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e61e98_f69be512",
+        "filename": "dci-downloader.spec",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2023-02-15T16:15:01Z",
+      "side": 1,
+      "message": "Must declare a conflict with dci-downloader else won\u0027t install if \"old\" package is already here",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "96b74d907bd8158fd8d81e5a39ecf9d2dc5b4823",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0a9a3b_ba32b429",
+        "filename": "dci-downloader.spec",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2023-02-15T16:15:01Z",
+      "side": 1,
+      "message": "Must declare a conflict with dci-downloader else won\u0027t install if \"old\" package is already here",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "96b74d907bd8158fd8d81e5a39ecf9d2dc5b4823",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e07248_47d57247",
+        "filename": "dci_downloader/api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2023-02-15T16:15:01Z",
+      "side": 1,
+      "message": "Can\u0027t pickle local object \u0027build_s3_context.\u003clocals\u003e.S3Context\u0027",
+      "range": {
+        "startLine": 235,
+        "startChar": 12,
+        "endLine": 235,
+        "endChar": 73
+      },
+      "revId": "96b74d907bd8158fd8d81e5a39ecf9d2dc5b4823",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7591ec87_ceaa070f",
+        "filename": "dci_downloader/main.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2023-02-15T16:15:01Z",
+      "side": 1,
+      "message": "This prevents downloading if repo is not accessible but S3 is on component",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "96b74d907bd8158fd8d81e5a39ecf9d2dc5b4823",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
