@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67567173_31c070ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2023-02-15T18:08:53Z",
+      "side": 1,
+      "message": "Still failing on Python2/EL7:\n\n[root@05aa7f35af4c /]# dci-downloader RHEL-8.6 /tmp/RHEL86 --component-id f90603ec-a6fe-459d-8407-0b323969319a\nDownload component RHEL-8.6.0-updates-20230214.4\nDownload DCI file list, it may take a few seconds\nComponent size 19 GB\nFree space 191 GB\n__exit__\n\n[root@05aa7f35af4c /]# echo $?\n1",
+      "revId": "9264f53ce778ca1de582b9a623b9762f3d37f8fb",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    }
+  ]
+}
