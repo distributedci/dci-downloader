@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9263ad_4bd4940e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 606
+      },
+      "writtenOn": "2023-04-04T17:35:29Z",
+      "side": 1,
+      "message": "We tell them to use dnf in the updatd dci-rhel-agent docs.\n\nhttps://docs.distributed-ci.io/dci-rhel-agent/",
+      "revId": "2e2d182f074a98dec864a2c92f1ca8f968a168d8",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    }
+  ]
+}
