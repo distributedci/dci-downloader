@@ -8,7 +8,7 @@ Summary:          %{summary}
 
 License:          ASL 2.0
 URL:              https://github.com/redhat-cip/%{srcname}
-Source0:          %{srcname}-%{version}.tar.gz
+Source0:          %{srcname}-%{version}.dev0+VERS.tar.gz
 
 BuildArch:        noarch
 
@@ -30,7 +30,7 @@ Requires:       skopeo >= 0.1.41
 %{summary}
 
 %prep
-%autosetup -n %{srcname}-%{version}
+%autosetup -n %{srcname}-%{version}.dev0+VERS
 
 %build
 %py3_build
