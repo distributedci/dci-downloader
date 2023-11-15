@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39554005_7fbd57c0",
+        "filename": "dci_downloader/version.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 166
+      },
+      "writtenOn": "2023-11-15T19:10:34Z",
+      "side": 1,
+      "message": "\u003e ALL: W391 blank line at end of file\n\nPlease fix.",
+      "parentUuid": "80e48c19_1f9c4ed8",
+      "revId": "0b1243047dba3fc4d58fb13e34b683bfb59ea400",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    }
+  ]
+}
