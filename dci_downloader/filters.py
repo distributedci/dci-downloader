@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-import re
+import os
+import fnmatch
 
 
 def _get_patterns(filters):
@@ -8,38 +9,37 @@ def _get_patterns(filters):
     archs = filters["archs"]
     with_debug = filters["with_debug"]
     with_source = filters["with_source"]
-    patterns = []
-    patterns.append(re.compile(r"^metadata"))
+    variant_arch_patterns = []
     if with_source:
-        patterns.append(re.compile(r"^(.*)\/source/tree"))
-    archs = archs if archs else [".*"]
-    if not variants:
-        patterns.append(re.compile(r"^(.*)\/(%s)/os" % "|".join(archs)))
-        if with_debug:
-            patterns.append(re.compile(r"^(.*)\/(%s)/debug" % "|".join(archs)))
-        return patterns
+        variant_arch_patterns.append("*/source/tree/*")
+    archs = archs if archs else ["x86_64"]
+    variants = variants if variants else [{"name": "*", "with_iso": False}]
     for variant in variants:
         variant_name = variant["name"]
-        variant_with_debug = variant["with_debug"]
         with_iso = variant["with_iso"]
-        regex = r"^(%s)\/(%s)/os" % (variant_name, "|".join(archs))
-        patterns.append(re.compile(regex))
-        if variant_with_debug:
-            regex = r"^(%s)\/(%s)/debug" % (variant_name, "|".join(archs))
-            patterns.append(re.compile(regex))
-        if with_iso:
-            regex = r"^(%s)\/(%s)/iso" % (variant_name, "|".join(archs))
-            patterns.append(re.compile(regex))
+        for arch in archs:
+            variant_arch_patterns.append("%s/%s/os/*" % (variant_name, arch))
+            if with_debug:
+                variant_arch_patterns.append("%s/%s/debug/*" % (variant_name, arch))
+            if with_iso:
+                variant_arch_patterns.append("%s/%s/iso/*" % (variant_name, arch))
+    patterns = []
+    for pattern in variant_arch_patterns:
+        package_filters = filters["package_filters"]
+        if package_filters:
+            for package_filter in package_filters:
+                patterns.append("%s/%s*" % (pattern, package_filter))
+        else:
+            patterns.append(pattern)
+    patterns.append("metadata/*")
     return patterns
 
 
-def _match_pattern(string, patterns):
-    match = False
+def _match_pattern(path, patterns):
     for pattern in patterns:
-        if pattern.match(string):
-            match = True
-            break
-    return match
+        if fnmatch.fnmatch(path, pattern):
+            return True
+    return False
 
 
 def filter_files_list(topic_info, files_list):
@@ -48,9 +48,10 @@ def filter_files_list(topic_info, files_list):
     new_files_list = {"directories": [], "files": [], "symlinks": []}
     patterns = _get_patterns(topic_info)
     for file in files_list["files"]:
-        file_path = file["path"]
         if not file["path"]:
             new_files_list["files"].append(file)
-        if _match_pattern(file_path, patterns):
+            continue
+        file_path_and_name = os.path.join(file["path"], file["name"])
+        if _match_pattern(file_path_and_name, patterns):
             new_files_list["files"].append(file)
     return new_files_list
