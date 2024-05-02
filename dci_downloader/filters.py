@@ -47,10 +47,17 @@ def filter_files_list(topic_info, files_list):
         return files_list
     new_files_list = {"directories": [], "files": [], "symlinks": []}
     patterns = _get_patterns(topic_info)
+    if topic_info["package_filters"]:
+        package_pattern = [re.compile(r"|".join([package + ".*\.rpm" for package in topic_info["package_filters"]]))]
     for file in files_list["files"]:
         file_path = file["path"]
-        if not file["path"]:
+        file_name = file["name"]
+        if not file["path"] and not topic_info["package_filters"]:
             new_files_list["files"].append(file)
         if _match_pattern(file_path, patterns):
-            new_files_list["files"].append(file)
+            if topic_info["package_filters"]:
+                if _match_pattern(file_name, package_pattern):
+                    new_files_list["files"].append(file)
+            else:
+                new_files_list["files"].append(file)
     return new_files_list
