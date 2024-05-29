@@ -101,7 +101,7 @@ def get_components(topic, filters=[]):
     return returned_components
 
 
-def build_s3_context(component_id, cs_url, client_id, api_secret):
+def build_s3_context(component_id, cs_url, client_id, api_secret, tech_preview):
     class S3Context(object):
         """
         S3Context builds a request Session() object configured to download
@@ -137,7 +137,11 @@ def build_s3_context(component_id, cs_url, client_id, api_secret):
                 "%s/%s" % (self.base_url, relpath.lstrip("/")), allow_redirects=True
             )
 
-    base_url = "%s/api/v1/components/%s/files" % (cs_url, component_id)
+    base_url = (
+        "%s/api/v2/components/%s/files" % (cs_url, component_id)
+        if "rhdl" in tech_preview
+        else "%s/api/v1/components/%s/files" % (cs_url, component_id)
+    )
     return S3Context(base_url, client_id, api_secret)
 
 
