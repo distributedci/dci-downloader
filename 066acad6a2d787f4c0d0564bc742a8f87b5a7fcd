@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ea81ec_a9b5122f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440
+      },
+      "writtenOn": "2024-06-03T09:00:24Z",
+      "side": 1,
+      "message": "Good one Michael\nMy only comment concerns the addition of a new parameter on build_s3_context. I think you can remove a code smell by changing the function\u0027s API.",
+      "revId": "066acad6a2d787f4c0d0564bc742a8f87b5a7fcd",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bd8180_2465bf61",
+        "filename": "dci_downloader/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1440
+      },
+      "writtenOn": "2024-06-03T09:00:24Z",
+      "side": 1,
+      "message": "Too many parameters here,\nmaybe we can introduce an options parameter build_s3_context(component_id, options)\nwith options \u003d {\"cs_url\": \"...\", \"client_id\": \"...\", \"api_secret\":\"...\", \"tech_preview\": \"...\"}",
+      "range": {
+        "startLine": 104,
+        "startChar": 35,
+        "endLine": 104,
+        "endChar": 78
+      },
+      "revId": "066acad6a2d787f4c0d0564bc742a8f87b5a7fcd",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    }
+  ]
+}
