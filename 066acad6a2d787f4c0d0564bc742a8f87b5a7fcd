@@ -39,6 +39,30 @@
       },
       "revId": "066acad6a2d787f4c0d0564bc742a8f87b5a7fcd",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8e5f70_f5c5f47b",
+        "filename": "dci_downloader/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1440
+      },
+      "writtenOn": "2024-06-06T09:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62bd8180_2465bf61",
+      "range": {
+        "startLine": 104,
+        "startChar": 35,
+        "endLine": 104,
+        "endChar": 78
+      },
+      "revId": "066acad6a2d787f4c0d0564bc742a8f87b5a7fcd",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
