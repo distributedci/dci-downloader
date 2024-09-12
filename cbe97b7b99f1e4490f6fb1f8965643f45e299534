@@ -1,0 +1,8 @@
+Workflow+1: François Charlier <francois.charlier@redhat.com>
+Code-Review+2: François Charlier <francois.charlier@redhat.com>
+Verified+2: Zuul CI <zuul@softwarefactory-project.io>
+Submitted-by: Zuul CI <zuul@softwarefactory-project.io>
+Submitted-at: Thu, 12 Sep 2024 20:54:07 +0000
+Reviewed-on: https://softwarefactory-project.io/r/c/dci-downloader/+/31594
+Project: dci-downloader
+Branch: refs/heads/master
