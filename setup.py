@@ -39,7 +39,7 @@ requirements = open(os.path.join(root_dir, "requirements.txt")).read()
 install_requires = [r.split("==")[0] for r in requirements.split("\n")]
 
 setuptools.setup(
-    name="dci-downloader",
+    name="dcidownloader",
     version=get_version(),
     packages=["dci_downloader"],
     author="Distributed CI team",
