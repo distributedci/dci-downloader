@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from dci_downloader.version import __version__
+from dci_downloader import __version__
 
 EXAMPLES = """
 examples:

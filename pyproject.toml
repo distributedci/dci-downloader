@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dci-downloader"
+description = "DCI downloader module"
+authors = [{name = "Distributed CI team", email = "distributed-ci@redhat.com"}]
+license-files = ["LICENSE"]
+requires-python = ">=3.6"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python",
+]
+dynamic = ["dependencies", "readme", "version"]
+
+[project.scripts]
+dci-downloader = "dci_downloader.main:main"
+
+[tool.setuptools]
+packages = ["dci_downloader"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+readme = {file = ["README.md"], content-type = "text/markdown"}
+version = {attr = "dci_downloader.__version__"}

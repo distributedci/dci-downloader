@@ -2,7 +2,7 @@
 %global srcname dci-downloader
 
 Name:             %{srcname}
-Version:          3.2.0
+Version:          3.2.1
 Release:          2.VERS%{?dist}
 Summary:          %{summary}
 
@@ -45,6 +45,8 @@ Requires:       skopeo >= 0.1.41
 %{_bindir}/%{srcname}
 
 %changelog
+* Mon Mar 31 2025 Guillaume Vincent <gvincent@redhat.com> - 3.2.1-1
+- Create pyproject.toml for PEP 625 compliance
 * Wed Nov 15 2023 Haïkel Guémar <hguemar@redhat.com> - 3.2.0-2
 - use the new build process compatible with PEP-0440
 * Tue May 23 2023 Guillaume Vincent <gvincent@redhat.com> - 3.2.0-1
