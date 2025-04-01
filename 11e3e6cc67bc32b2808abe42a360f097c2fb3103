@@ -16,6 +16,23 @@
       "message": "recheck",
       "revId": "11e3e6cc67bc32b2808abe42a360f097c2fb3103",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0734f8d5_77a102b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28
+      },
+      "writtenOn": "2025-04-01T15:06:22Z",
+      "side": 1,
+      "message": "+2 if you manage to make it work with python 3.6 (which we\u0027re still stuck with for now)",
+      "revId": "11e3e6cc67bc32b2808abe42a360f097c2fb3103",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
