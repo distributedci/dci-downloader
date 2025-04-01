@@ -33,6 +33,23 @@
       "message": "+2 if you manage to make it work with python 3.6 (which we\u0027re still stuck with for now)",
       "revId": "11e3e6cc67bc32b2808abe42a360f097c2fb3103",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92674c4_78b16b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 648
+      },
+      "writtenOn": "2025-04-01T15:37:27Z",
+      "side": 1,
+      "message": "This might be a bit more complex, there\u0027s a few issues:\n\n1. RPM build is broken, still references `dci-downloader*.tar.gz` in `srcname`\n2. When I package with python 3.12 I get a warning, you should move the license classifier to a `license` field in `pyproject.toml`\n3. Probably the worst: python 3.6 cannot upgrade setuptools \u003e 59.6.0, I know you can remove `setup.py` completely and define the entire build in `pyproject.toml` so this might be the way to work around version limitations",
+      "revId": "11e3e6cc67bc32b2808abe42a360f097c2fb3103",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
