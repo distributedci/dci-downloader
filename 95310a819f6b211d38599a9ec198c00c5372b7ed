@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570b7137_a750b504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 648
+      },
+      "writtenOn": "2025-04-14T17:07:29Z",
+      "side": 1,
+      "message": "did you try this with a development workflow as well? if I am understanding correctly if I do `pip install -e .` it should give me a version \u003d 0.0.0, correct?",
+      "revId": "95310a819f6b211d38599a9ec198c00c5372b7ed",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36674ffe_65cde0c5",
+        "filename": "dci-downloader.spec",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 648
+      },
+      "writtenOn": "2025-04-14T17:07:29Z",
+      "side": 1,
+      "message": "you should add another e.g. `projectname dci-downloader` (for project urls and etc) and change to `srcname dci_downloader` there are references to srcname down in %prep",
+      "revId": "95310a819f6b211d38599a9ec198c00c5372b7ed",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6588e46a_a0a8a5f0",
+        "filename": "dci-downloader.spec",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 648
+      },
+      "writtenOn": "2025-04-14T17:07:29Z",
+      "side": 1,
+      "message": "you\u0027d use `projectname` here",
+      "revId": "95310a819f6b211d38599a9ec198c00c5372b7ed",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4f9fe5_aef1d6f8",
+        "filename": "dci-downloader.spec",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 648
+      },
+      "writtenOn": "2025-04-14T17:07:29Z",
+      "side": 1,
+      "message": "... and you\u0027d keep `srcname` here",
+      "revId": "95310a819f6b211d38599a9ec198c00c5372b7ed",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    }
+  ]
+}
