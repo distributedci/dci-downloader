@@ -176,6 +176,16 @@ def get_files_list(context):
     return r.json()
 
 
+@retry()
+def get_rhoso_image_metadata(context):
+    metadata = {}
+    for name in ("images.json", "image-digest-mirror-set.yaml"):
+        with context.get("rhoso/" + name) as response:
+            response.raise_for_status()
+            metadata[name] = response.content
+    return metadata
+
+
 def get_and_save_image_list(context, download_folder):
     try:
         images_list_file_name = "images_list.yaml"

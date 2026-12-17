@@ -4,6 +4,7 @@ import os
 
 from dci_downloader.api import (
     get_files_list,
+    get_rhoso_image_metadata,
     get_and_save_image_list,
     download_files,
     build_s3_context,
@@ -17,6 +18,7 @@ from dci_downloader.fs import (
     delete_all_symlink_in_path,
     recreate_symlinks,
     get_component_folder,
+    get_topic_folder,
 )
 
 
@@ -30,6 +32,13 @@ def clean_download_folder(files_list, download_folder):
         os.remove(file)
 
     delete_all_symlink_in_path(download_folder)
+
+
+def save_rhoso_image_metadata(context, topic_folder):
+    for name, content in get_rhoso_image_metadata(context).items():
+        destination = os.path.join(topic_folder, name)
+        with open(destination, "wb") as output:
+            output.write(content)
 
 
 def download_component(topic_info, topic, component):
@@ -51,6 +60,10 @@ def download_component(topic_info, topic, component):
     check_download_folder_size(files_to_download, download_folder)
     download_files(context, files_to_download["files"])
     recreate_symlinks(files_list["symlinks"], download_folder)
+    if topic["name"].startswith("RHOSO-"):
+        save_rhoso_image_metadata(context, get_topic_folder(topic_info, topic))
+        return
+
     images_list = get_and_save_image_list(context, download_folder)
     if images_list and topic_info.get("registry", None):
         mirror_container_images(topic_info["registry"], topic, images_list)
