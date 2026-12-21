@@ -43,7 +43,7 @@ def _clean_topic(topic_info):
     ]
     filters = topic_info.get("filters", [])
     package_filters = topic_info.get("package_filters", [])
-    return {
+    cleaned = {
         "name": name,
         "components": components,
         "archs": archs,
@@ -62,6 +62,9 @@ def _clean_topic(topic_info):
         "filters": filters,
         "package_filters": package_filters,
     }
+    if topic_info.get("rhoso_image_config_only"):
+        cleaned["rhoso_image_config_only"] = True
+    return cleaned
 
 
 def _clean_settings(settings):
@@ -74,6 +77,8 @@ def _clean_settings(settings):
         topic["client_id"] = settings.get("client_id")
         topic["api_secret"] = settings.get("api_secret")
         topic["registry"] = settings["registry"]
+        if settings.get("rhoso_image_config_only"):
+            topic["rhoso_image_config_only"] = True
         if settings["with_debug"]:
             topic["with_debug"] = settings["with_debug"]
         if settings["with_source"]:
@@ -139,6 +144,7 @@ def get_settings(sys_args, env_variables={}):
         "topics": [],
         "with_debug": cli_arguments["with_debug"],
         "with_source": cli_arguments["with_source"],
+        "rhoso_image_config_only": cli_arguments["rhoso_image_config_only"],
     }
     topic_name = cli_arguments["name"]
     if topic_name:
@@ -276,6 +282,12 @@ def exit_if_settings_invalid(settings):
         if topic.get("download_folder") is None:
             has_error = True
             print("The destination folder for the download is not specified.")
+
+        if topic.get("rhoso_image_config_only"):
+            if not topic["name"].startswith("RHOSO-"):
+                print("--rhoso-image-config-only requires an RHOSO topic.")
+                has_error = True
+            continue
 
         if topic.get("registry") and not has_command("skopeo sync --help"):
             has_error = True

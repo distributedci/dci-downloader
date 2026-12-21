@@ -35,10 +35,13 @@ def clean_download_folder(files_list, download_folder):
 
 
 def save_rhoso_image_metadata(context, topic_folder):
-    for name, content in get_rhoso_image_metadata(context).items():
+    metadata = get_rhoso_image_metadata(context)
+    mkdir_p(topic_folder)
+    for index, (name, content) in enumerate(metadata.items(), 1):
         destination = os.path.join(topic_folder, name)
         with open(destination, "wb") as output:
             output.write(content)
+        print("(%d/%d): > Done %s" % (index, len(metadata), destination))
 
 
 def download_component(topic_info, topic, component):
@@ -51,6 +54,10 @@ def download_component(topic_info, topic, component):
             "api_secret": topic_info["api_secret"],
         },
     )
+    if topic_info.get("rhoso_image_config_only"):
+        save_rhoso_image_metadata(context, get_topic_folder(topic_info, topic))
+        return
+
     files_list = get_files_list(context)
     if component["type"].lower() in ["compose", "compose-noinstall"]:
         files_list = filter_files_list(topic_info, files_list)

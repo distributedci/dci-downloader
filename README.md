@@ -99,6 +99,18 @@ $ podman run --rm -p 5000:5000 registry:2
 
 ℹ NOTE: dci-downloader does not currently clean/purge/untag any image on the registry, leaving this responsibility to the the user until a suitable solution is provided.
 
+### RHOSO image configuration only
+
+Download `images.json` and `image-digest-mirror-set.yaml` without downloading
+the compose, RPMs, or container images:
+
+```console
+$ dci-downloader RHOSO-18.0 /tmp/repo --rhoso-image-config-only
+```
+
+The files are saved in `/tmp/repo/RHOSO-18.0/`. Use `--component-id` to select
+a specific component.
+
 ## Options
 
 By default dci-downloader will download all variants for x86_64 architecture without debug RPMs.
