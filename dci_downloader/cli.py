@@ -101,6 +101,12 @@ def parse_arguments(arguments):
         action="store_true",
     )
     parser.add_argument(
+        "--rhoso-image-config-only",
+        help="Download only the RHOSO catalog references and ImageDigestMirrorSet.",
+        action="store_true",
+        default=None,
+    )
+    parser.add_argument(
         "--registry",
         help="local registry to mirror container images, this flag implicitly enables the container images mirrorring",
         dest="registry",
